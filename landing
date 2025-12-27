@@ -1,0 +1,2443 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TesisLab MD - Investigación Médica de Excelencia</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+ 
+    <style>
+      /* ===== BACKUP TIMELINE CSS — NO TOCAR ===== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* Paleta Científico Esmeralda */
+            --primary-color: #1a1a1a;
+            --secondary-color: #4a90e2;
+            --accent-color: #00d4aa;
+            --emerald-rich: #10b981;
+            --indigo-deep: #4338ca;
+            --text-dark: #1a1a1a;
+            --text-light: #666666;
+            --bg-light: #fafafa;
+            --white: #ffffff;
+            --border-light: #e8e8e8;
+            --emerald-light: #d1fae5;
+            --indigo-light: #e0e7ff;
+        }
+     html {
+    font-size: 23px;
+}
+
+body {
+    zoom: 1.1;
+    transform-origin: top center;
+    overflow-x: hidden;
+}
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Logo Styles - Circular Data Flow */
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 60px;
+            height: 60px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .circular-flow-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Central research core */
+        .research-core {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 18px;
+            height: 18px;
+            background: linear-gradient(135deg, #1dd1a1 0%, #10b981 100%);
+            border-radius: 50%;
+            box-shadow: 0 0 20px rgba(29, 209, 161, 0.4);
+            animation: coreRotate 4s linear infinite;
+        }
+
+        /* Circular flow rings */
+        .flow-ring {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            border: 2px solid transparent;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .flow-ring-1 {
+            width: 34px;
+            height: 34px;
+            border-top: 2px solid #1dd1a1;
+            border-right: 2px solid rgba(29, 209, 161, 0.3);
+            animation: ringRotate 3s linear infinite;
+        }
+
+        .flow-ring-2 {
+            width: 45px;
+            height: 45px;
+            border-bottom: 2px solid #4338ca;
+            border-left: 2px solid rgba(67, 56, 202, 0.3);
+            animation: ringRotate 4s linear infinite reverse;
+        }
+
+        .flow-ring-3 {
+            width: 56px;
+            height: 56px;
+            border-top: 2px solid #1dd1a1;
+            border-bottom: 2px solid rgba(29, 209, 161, 0.2);
+            animation: ringRotate 5s linear infinite;
+        }
+
+        /* Data flow particles */
+        .flow-particle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: #4338ca;
+            border-radius: 50%;
+            animation: particleOrbit 6s linear infinite;
+        }
+
+        .particle-1 {
+            top: 20%;
+            left: 50%;
+            animation-delay: 0s;
+        }
+
+        .particle-2 {
+            top: 50%;
+            right: 15%;
+            animation-delay: 1.5s;
+        }
+
+        .particle-3 {
+            bottom: 20%;
+            left: 50%;
+            animation-delay: 3s;
+        }
+
+        .particle-4 {
+            top: 50%;
+            left: 15%;
+            animation-delay: 4.5s;
+        }
+
+        /* Data streams */
+        .data-stream {
+            position: absolute;
+            width: 1px;
+            height: 12px;
+            background: linear-gradient(180deg, #1dd1a1, transparent);
+            animation: streamFlow 2s ease-in-out infinite;
+        }
+
+        .stream-1 {
+            top: 12%;
+            left: 30%;
+            transform: rotate(45deg);
+            animation-delay: 0s;
+        }
+
+        .stream-2 {
+            top: 25%;
+            right: 20%;
+            transform: rotate(-30deg);
+            animation-delay: 0.5s;
+        }
+
+        .stream-3 {
+            bottom: 25%;
+            left: 25%;
+            transform: rotate(-60deg);
+            animation-delay: 1s;
+        }
+
+        .stream-4 {
+            bottom: 15%;
+            right: 30%;
+            transform: rotate(30deg);
+            animation-delay: 1.5s;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.1;
+        }
+
+        .logo-main {
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--text-dark) 0%, var(--emerald-rich) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -1px;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .logo-sub {
+            font-size: 0.7rem;
+            font-weight: 500;
+            color: var(--emerald-rich);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-menu a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: #f8f9fa;
+            color: var(--text-dark);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-4.0.3&auto=format&fit=crop&w=2069&q=80') center/cover;
+            opacity: 0.15;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(248, 249, 250, 0.52) 0%, rgba(248, 249, 250, 0.61) 100%);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-size: 5.2rem;
+            font-weight: 800;
+            margin-bottom: 2.5rem;
+            line-height: 0.85;
+            background: linear-gradient(90deg, #2d3748 0%, #4a5568 30%, #1dd1a1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            color: #4a5568;
+            opacity: 1;
+            line-height: 1.4;
+        }
+
+        .hero-cta {
+            background: linear-gradient(135deg, var(--emerald-rich) 0%, var(--indigo-deep) 100%);
+            color: white;
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 15px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .hero-cta:hover {
+            background: #059669;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(16, 185, 129, 0.3);
+        }
+
+        /* Stats Section */
+        .stats {
+            background: var(--white);
+            padding: 4rem 0;
+            margin-top: -50px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--emerald-rich);
+            display: block;
+        }
+
+        .stat-label {
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 6rem 0;
+            background: var(--bg-light);
+        }
+        
+        /* Services Section */
+        .services {
+            padding: 6rem 0;
+            background: white;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+        }
+        
+        /* Diseño especial para la sección de features con IA centrada */
+        .features .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+        }
+        
+        .features .feature-card:nth-child(4) {
+            grid-column: 2 / 3;
+            margin-top: 2rem;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 3rem 2rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid #e9ecef;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--emerald-rich), var(--indigo-deep));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 2rem;
+            font-size: 2rem;
+            color: white;
+        }
+
+        .feature-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+
+        .feature-description {
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+
+        /* Process Section - Academic Timeline Style */
+        .process {
+            padding: 6rem 0 3rem 0;
+            background: white;
+        }
+
+        .process-timeline {
+            max-width: 1000px;
+            margin: 6rem auto 0;
+            position: relative;
+        }
+
+        .process-timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 80px;
+            bottom: 80px;
+            width: 3px;
+            background: linear-gradient(to bottom, var(--emerald-rich), var(--indigo-deep));
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 8rem;
+            height: 150px;
+            display: block;
+            cursor: pointer !important;
+            transition: all 0.3s ease !important;
+            pointer-events: auto !important;
+        }
+
+        .timeline-content {
+            background: white !important;
+            padding: 2rem !important;
+            border-radius: 15px !important;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1) !important;
+            width: 300px !important;
+            height: 224px !important;
+            position: absolute !important;
+            top: 50% !important;
+            transform: translateY(-50%) !important;
+            border: 1px solid #e9ecef !important;
+            overflow: hidden !important;
+            cursor: pointer !important;
+            pointer-events: auto !important;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content {
+            right: 55% !important;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content {
+            left: 55% !important;
+        }
+
+        .timeline-number,
+        html body .lw-page .process-timeline .timeline-number {
+            position: absolute !important;
+            left: 50% !important;
+            top: 50% !important;
+            transform: translate(-50%, -50%) !important;
+            width: 50px !important;
+            height: 50px !important;
+            background: linear-gradient(135deg, var(--emerald-rich), var(--indigo-deep)) !important;
+            color: white !important;
+            border-radius: 50% !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            font-weight: 700 !important;
+            font-size: 1.3rem !important;
+            z-index: 10 !important;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3) !important;
+            border: 4px solid white !important;
+        }
+
+        .timeline-content h3,
+        .lw-page .timeline-content h3,
+        body .timeline-content h3,
+        div .timeline-content h3,
+        html body .lw-page .process-timeline .timeline-content h3,
+        .lw-page .process-timeline .timeline-content h3,
+        body.lw-page .timeline-content h3 {
+            color: var(--text-dark) !important;
+            font-size: 1.2rem !important;
+            font-weight: 600 !important;
+            margin-bottom: 0.8rem !important;
+            line-height: 1.3 !important;
+            text-align: left !important;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+        }
+
+        .timeline-content p,
+        .lw-page .timeline-content p,
+        body .timeline-content p,
+        div .timeline-content p,
+        html body .lw-page .process-timeline .timeline-content p,
+        .lw-page .process-timeline .timeline-content p,
+        body.lw-page .timeline-content p {
+            color: var(--text-light) !important;
+            line-height: 1.5 !important;
+            font-size: 0.9rem !important;
+            text-align: left !important;
+            margin: 0 !important;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+        }
+      /* ===============================
+   TIMELINE — CANONICAL STYLES
+=============================== */
+
+.process-timeline .timeline-content {
+  background: white;
+  padding: 2rem;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  border: 1px solid #e9ecef;
+}
+
+.process-timeline .timeline-content h3 {
+  color: #111;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.process-timeline .timeline-content p {
+  color: #111;
+  font-size: 1.15rem;
+  line-height: 1.7;
+}
+
+@media (max-width: 768px) {
+  .process-timeline {
+    padding: 0 1rem;
+  }
+
+  .timeline-content {
+    width: 90%;
+    max-width: 360px;
+    margin: 0 auto;
+  }
+
+  .timeline-number {
+    width: 38px;
+    height: 38px;
+    font-size: 1rem;
+  }
+}
+@media (max-width: 480px) {
+  .process-timeline {
+    transform: scale(0.85);
+  }
+}
+
+
+        /* Interactive Timeline Enhancements - CORREGIDO */
+        .timeline-item:hover {
+            transform: translateY(-5px) !important;
+        }
+
+        .timeline-item.active .timeline-content {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.9), rgba(67, 56, 202, 0.9)) !important;
+            border: 2px solid var(--emerald-rich) !important;
+            transform: translateY(-50%) !important;
+            box-shadow: 0 20px 40px rgba(16, 185, 129, 0.2) !important;
+        }
+
+        .timeline-content h3,
+.lw-page .timeline-content h3,
+body .timeline-content h3,
+div .timeline-content h3,
+html body .lw-page .process-timeline .timeline-content h3,
+.lw-page .process-timeline .timeline-content h3,
+body.lw-page .timeline-content h3 {
+    color: var(--text-dark) !important;
+    /* AUMENTAMOS EL TAMAÑO DEL TÍTULO (DE 1.2REM A 1.5REM) */
+    font-size: 1.5rem !important; 
+    font-weight: 700 !important; /* Aseguramos que el peso sea 700 (bold) */
+    margin-bottom: 0.8rem !important;
+    line-height: 1.3 !important;
+    text-align: left !important;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+}
+        .timeline-content p,
+.lw-page .timeline-content p,
+body .timeline-content p,
+div .timeline-content p,
+html body .lw-page .process-timeline .timeline-content p,
+.lw-page .process-timeline .timeline-content p,
+body.lw-page .timeline-content p {
+    color: var(--text-light) !important;
+    /* AUMENTAMOS EL TAMAÑO DEL PÁRRAFO (DE 0.9REM A 1.15REM) */
+    font-size: 1.15rem !important; 
+    line-height: 1.7 !important;
+    text-align: left !important;
+    margin: 0 !important;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+}
+
+        .timeline-item.active .timeline-content::after {
+            content: '';
+            position: absolute;
+            top: -3px;
+            left: -3px;
+            right: -3px;
+            bottom: -3px;
+            background: linear-gradient(135deg, var(--emerald-rich), var(--indigo-deep));
+            border-radius: 18px;
+            z-index: -1;
+            animation: borderGlow 3s ease-in-out infinite;
+        }
+
+        .timeline-item.active .timeline-number {
+            transform: translate(-50%, -50%) !important;
+            background: linear-gradient(135deg, var(--emerald-rich), var(--indigo-deep)) !important;
+            box-shadow: 0 0 30px rgba(16, 185, 129, 0.6) !important;
+        }
+
+        /* Floating particles removed for static design */
+
+        /* Progress flow animation - ALTURAS CORREGIDAS */
+        .timeline-flow {
+            position: absolute;
+            left: 50%;
+            width: 6px;
+            background: linear-gradient(to bottom, var(--emerald-rich), var(--indigo-deep));
+            transform: translateX(-50%);
+            border-radius: 3px;
+            opacity: 0;
+            transition: all 1.5s ease-in-out;
+            z-index: 5;
+        }
+
+        .timeline-flow[data-flow="1"] {
+            top: 80px;
+            height: 210px;
+        }
+
+        .timeline-flow[data-flow="2"] {
+            top: 230px;
+            height: 332px;
+        }
+
+        .timeline-flow[data-flow="3"] {
+            top: 380px;
+            height: 452px;
+        }
+
+        .timeline-flow.active {
+            opacity: 0.8;
+            animation: flowPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes flowPulse {
+            0%, 100% { opacity: 0.8; transform: translateX(-50%) scaleY(1); }
+            50% { opacity: 1; transform: translateX(-50%) scaleY(1.1); }
+        }
+/* TIMELINE – TEXTO MÁS OSCURO */
+.process-timeline .timeline-content h3 {
+  color: #111111; /* negro casi puro */
+}
+
+.process-timeline .timeline-content p {
+  color: #111111; /* negro suave, más legible */
+}
+.process-timeline .timeline-content h3 {
+  font-weight: 700;
+}
+
+.process-timeline .timeline-content p {
+  line-height: 1.65;
+}
+
+        /* Interactive Controls */
+        .process-controls {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 4rem 0;
+            flex-wrap: wrap;
+        }
+
+        .process-btn {
+            background: var(--white) !important;
+            border: 2px solid var(--border-light) !important;
+            padding: 0.8rem 1.5rem !important;
+            border-radius: 25px !important;
+            font-size: 0.9rem !important;
+            font-weight: 600 !important;
+            color: var(--text-dark) !important;
+            cursor: pointer !important;
+            transition: all 0.4s ease !important;
+            display: flex !important;
+            align-items: center !important;
+            gap: 0.5rem !important;
+            position: relative !important;
+            overflow: hidden !important;
+            pointer-events: auto !important;
+            user-select: none !important;
+        }
+
+        .process-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(16, 185, 129, 0.1), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .process-btn:hover::before {
+            left: 100%;
+        }
+
+        .process-btn:hover {
+            border-color: var(--emerald-rich) !important;
+            transform: translateY(-2px) !important;
+            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.15) !important;
+        }
+
+        .process-btn.active {
+            background: var(--emerald-rich) !important;
+            border-color: var(--emerald-rich) !important;
+            color: white !important;
+            transform: translateY(-3px) !important;
+            box-shadow: 0 10px 25px rgba(16, 185, 129, 0.25) !important;
+        }
+
+        .process-icon {
+            font-size: 1rem;
+        }
+
+        /* Progress indicator */
+        .process-progress {
+            margin-top: 2rem;
+            text-align: center;
+        }
+
+        .progress-text {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            background: rgba(16, 185, 129, 0.05);
+            padding: 1rem 2rem;
+            border-radius: 20px;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            display: inline-block;
+            transition: all 0.4s ease;
+            max-width: 600px;
+        }
+
+        .progress-text.active {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--emerald-rich);
+            border-color: var(--emerald-rich);
+        }
+
+
+        /* Expert Credentials Section */
+        .expert-credentials {
+            background: var(--bg-light);
+            padding: 6rem 0;
+        }
+
+        .expert-container {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .expert-image {
+            position: relative;
+            text-align: center;
+        }
+
+        .expert-photo {
+            width: 280px;
+            height: 350px;
+            border-radius: 20px;
+            object-fit: cover;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            border: 4px solid white;
+        }
+.expert-image {
+    max-width: 300px;  /* límite máximo del contenedor */
+    margin: 0 auto;
+}
+.expert-image img {
+    width: 100%;
+    height: auto;
+}
+
+        .doctor-name {
+            margin-top: 1rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #2d3748;
+            text-align: center;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .expert-content h2 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 1.5rem;
+        }
+
+        .expert-intro {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+            line-height: 1.7;
+        }
+
+        .credentials-grid {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .credential-item {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            border-left: 4px solid var(--emerald-rich);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .credential-title {
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .credential-description {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .highlight-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .highlight-stat {
+            text-align: center;
+            padding: 1rem;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .highlight-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--emerald-rich);
+            display: block;
+        }
+
+        .highlight-label {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        /* Testimonial Section */
+        .testimonial {
+            background: var(--indigo-deep);
+            color: white;
+            padding: 6rem 0;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2.5rem;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .testimonial-text {
+            font-size: 1.1rem;
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .testimonial-author {
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .testimonial-role {
+            font-weight: 400;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* Publications Section */
+        .publications {
+            background: var(--bg-light);
+            padding: 6rem 0;
+        }
+
+        .publications-grid {
+            display: grid;
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .publication-item {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            border-left: 4px solid var(--emerald-rich);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+        }
+
+        .publication-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+        }
+
+        .publication-title {
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+            line-height: 1.4;
+        }
+
+        .publication-link {
+            color: var(--emerald-rich);
+            text-decoration: none;
+            font-size: 0.95rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: color 0.3s ease;
+        }
+
+        .publication-link:hover {
+            color: var(--indigo-deep);
+        }
+
+        .publication-link::after {
+            content: '→';
+            transition: transform 0.3s ease;
+        }
+
+        .publication-link:hover::after {
+            transform: translateX(3px);
+        }
+
+        .google-scholar-link {
+            background: linear-gradient(135deg, var(--emerald-rich), var(--indigo-deep));
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .google-scholar-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(16, 185, 129, 0.3);
+        }
+        
+        /* Footer Styles */
+        .footer {
+            background: var(--text-dark);
+            color: white;
+            padding: 4rem 0 2rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 4rem;
+            margin-bottom: 2rem;
+            align-items: start;
+        }
+        
+        .footer-section h4 {
+            margin-bottom: 1rem;
+            color: var(--emerald-rich);
+        }
+        
+        .footer-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .footer-description {
+            color: #a0a0a0;
+            line-height: 1.6;
+            margin-top: 1rem;
+        }
+        
+        .social-links {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+        
+        .social-link {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .social-link:hover {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--emerald-rich);
+            transform: translateX(5px);
+        }
+        
+        .social-icon {
+            font-size: 1.2rem;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .contact-info {
+            color: #a0a0a0;
+            line-height: 1.8;
+        }
+        
+        .footer-bottom {
+            border-top: 2px solid #333;
+            padding-top: 2rem;
+            text-align: center;
+            color: #a0a0a0;
+            font-size: 0.9rem;
+        }
+/* BOTÓN PRINCIPAL (Consulta gratuita) */
+.hero-cta,
+.btn-gradient {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 28px;
+  border-radius: 999px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #ffffff;
+  background: linear-gradient(135deg, #10b981 0%, #4338ca 100%);
+  border: none;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 20px rgba(16, 185, 129, 0.25);
+}
+
+/* Hover */
+.hero-cta:hover,
+.btn-gradient:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(16, 185, 129, 0.35);
+}
+
+/* Active */
+.hero-cta:active,
+.btn-gradient:active {
+  transform: translateY(0);
+  box-shadow: 0 6px 16px rgba(16, 185, 129, 0.25);
+}
+
+  
+/* CTA Section */
+        .final-cta {
+    background: linear-gradient(135deg, var(--emerald-rich), var(--indigo-deep));
+    color: white;
+    /* REDUCIMOS EL PADDING para que ocupe menos espacio */
+    padding: 4rem 0; 
+    text-align: center;
+    
+    /* APLICAMOS FLEXBOX para CENTRAR VERTICALMENTE y usar el espacio disponible */
+    display: flex;
+    align-items: center; /* Centra verticalmente */
+    justify-content: center; /* Centra horizontalmente (aunque ya lo hace text-align) */
+    min-height: 40vh; /* Establece una altura mínima visible */
+}
+
+/* Es necesario asegurar que el contenido dentro de .final-cta ocupe todo el ancho */
+.final-cta .container {
+    width: 100%;
+}
+
+        .cta-content h2 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        .cta-content p {
+            font-size: 1.2rem;
+            margin-bottom: 3rem;
+            opacity: 0.9;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .btn-primary {
+            background: white;
+            color: var(--emerald-rich);
+        }
+
+        .btn-primary:hover {
+            background: transparent;
+            color: white;
+            border-color: white;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border-color: white;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: var(--emerald-rich);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .nav-menu {
+                display: none;
+            }
+            
+            .logo-main {
+                font-size: 1.4rem;
+            }
+            
+            .logo-icon {
+                width: 40px;
+                height: 40px;
+            }
+            
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+                padding: 2rem;
+            }
+            
+            /* Reset para móvil - layout normal */
+            .features .features-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .features .feature-card:nth-child(4) {
+                grid-column: auto;
+                margin-top: 0;
+            }
+            
+            .timeline-item {
+                height: auto;
+                margin-bottom: 4rem;
+            }
+            
+            .timeline-content {
+                position: relative !important;
+                width: 85% !important;
+                left: 50% !important;
+                right: auto !important;
+                transform: translateX(-50%) !important;
+                margin: 2rem auto;
+                padding: 1.5rem;
+            }
+            
+            .process-timeline::before {
+                left: 30px;
+                transform: none;
+                width: 2px;
+            }
+            
+            .timeline-number {
+                left: 30px;
+                transform: translateY(-50%);
+                width: 50px;
+                height: 50px;
+                font-size: 1.1rem;
+            }
+            
+            /* Ocultar flows animados en móvil para evitar problemas de alineación */
+            .timeline-flow {
+                display: none !important;
+            }
+            
+            .highlight-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .testimonial-card {
+                padding: 2rem;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+                text-align: center;
+            }
+            
+            .social-links {
+                justify-content: center;
+            }
+            
+            .publications-grid {
+                gap: 1rem;
+            }
+            
+            .publication-item {
+                padding: 1.5rem;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        /* Logo Animations */
+        @keyframes coreRotate {
+            0% { transform: translate(-50%, -50%) rotate(0deg) scale(1); }
+            50% { transform: translate(-50%, -50%) rotate(180deg) scale(1.05); }
+            100% { transform: translate(-50%, -50%) rotate(360deg) scale(1); }
+        }
+
+        @keyframes ringRotate {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        @keyframes particleOrbit {
+            0% { transform: rotate(0deg) translateX(22px) rotate(0deg); opacity: 0.6; }
+            50% { opacity: 1; }
+            100% { transform: rotate(360deg) translateX(22px) rotate(-360deg); opacity: 0.6; }
+        }
+
+        @keyframes streamFlow {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        .logo-icon:hover .research-core {
+            animation-duration: 2s;
+        }
+/* === FORMULARIO POPUP – ESTILO TESISLAB === */
+
+#contact-form-popup .form-box {
+    background: linear-gradient(
+        135deg,
+        #ffffff 0%,
+        #f8fafc 100%
+    );
+    border-radius: 24px;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.15);
+}
+
+/* Título */
+#contact-form-popup h2 {
+    background: linear-gradient(135deg, #10b981, #4338ca);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-size: 2.1rem;
+    margin-bottom: 0.6rem;
+}
+
+/* Texto introductorio */
+#contact-form-popup p {
+    font-size: 1.15rem;
+    color: #475569;
+}
+
+/* Inputs y textarea */
+#contact-form-popup input,
+#contact-form-popup textarea {
+    background: #ffffff;
+    border: 2px solid #e5e7eb;
+    border-radius: 14px;
+    font-size: 1.15rem;
+    padding: 14px 16px;
+    transition: all 0.25s ease;
+}
+
+/* Focus */
+#contact-form-popup input:focus,
+#contact-form-popup textarea:focus {
+    outline: none;
+    border-color: #10b981;
+    box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.15);
+}
+
+/* Botón enviar */
+#contact-form-popup .submit-btn {
+    width: 100%;
+    margin-top: 1rem;
+    padding: 1rem;
+    font-size: 1.2rem;
+    font-weight: 600;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #10b981, #4338ca);
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#contact-form-popup .submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(16, 185, 129, 0.35);
+}
+
+/* Cerrar (X) */
+#contact-form-popup .close-popup {
+    color: #64748b;
+    transition: color 0.2s ease;
+}
+
+#contact-form-popup .close-popup:hover {
+    color: #10b981;
+}
+
+        /* ============================================
+           CORRECCIONES ADICIONALES PARA LEARNWORLDS
+           ============================================ */
+
+        /* Asegurar interactividad en LearnWorlds */
+        .timeline-item *,
+        .process-btn * {
+            pointer-events: none !important;
+        }
+
+        .timeline-item,
+        .process-btn {
+            position: relative !important;
+            z-index: 100 !important;
+        }
+
+        .process-timeline * {
+            box-sizing: border-box !important;
+        }
+     
+body {
+    margin-bottom: 0 !important;
+}
+
+html, body {
+    overflow-y: auto !important;
+    height: auto !important;
+}
+
+body, html {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+
+section:last-of-type,
+div:last-of-type {
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+}
+      /* === POPUP FORMSPREE === */
+
+.popup-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+}
+
+.form-box {
+    background: white;
+    padding: 2.5rem;
+    border-radius: 20px;
+    max-width: 520px;
+    width: 90%;
+    position: relative;
+}
+
+.form-box h2 {
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 14px 16px;
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+    border-radius: 12px;
+    border: 1px solid #e5e7eb;
+    font-family: inherit;
+}
+
+.contact-form textarea {
+    resize: none;
+}
+
+.close-popup {
+    position: absolute;
+    top: 14px;
+    right: 18px;
+    font-size: 1.8rem;
+    cursor: pointer;
+}
+/* ===============================
+   VIDEO HERO – TESISLAB MD
+================================ */
+.video-popup {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.video-popup-content {
+  position: relative;
+  max-width: 90%;
+  width: 900px;
+}
+
+.video-popup iframe {
+  width: 100%;
+  height: 500px;
+  border-radius: 12px;
+}
+
+/* BOTÓN CERRAR */
+.close-video {
+  position: absolute;
+  top: -18px;
+  right: -18px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  background: #38b2ac; /* verde TesisLab */
+  color: #fff;
+  font-size: 20px;
+  font-weight: bold;
+  cursor: pointer;
+  z-index: 10000; /* 🔥 MÁS ALTO QUE EL IFRAME */
+  box-shadow: 0 6px 18px rgba(0,0,0,.4);
+}
+
+.close-video:hover {
+  background: #319795;
+}
+
+@media (max-width: 768px) {
+    .video-hero {
+        min-height: 28vh;
+        max-height: 260px;
+    }
+
+    .video-content h1 {
+        font-size: 2.2rem;
+    }
+
+    .video-content p {
+        font-size: 1.1rem;
+    }
+}
+html {
+    font-size: 18px; /* antes estaba en 23px + zoom, eso rompe jerarquía */
+}
+
+body {
+    font-size: 1.05rem;
+    line-height: 1.7;
+}
+.section-title {
+    font-size: 3rem;
+    line-height: 1.2;
+}
+
+.section-subtitle {
+    font-size: 1.4rem;
+    line-height: 1.6;
+}
+.features-grid h3,
+.services-grid h3,
+.card h3 {
+    font-size: 1.6rem;
+    line-height: 1.3;
+}
+
+.features-grid p,
+.services-grid p,
+.card p {
+    font-size: 1.15rem;
+    line-height: 1.7;
+}
+.timeline-content h3 {
+    font-size: 1.7rem;
+    line-height: 1.3;
+}
+
+.timeline-content p {
+    font-size: 1.2rem;
+    line-height: 1.75;
+}
+.timeline-number {
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+.hero h1 {
+    font-size: 5rem;
+}
+
+.hero-subtitle {
+    font-size: 1.6rem;
+}
+.hero {
+    background: transparent !important;
+}
+/* VIDEO POPUP */
+.video-popup-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.85);
+  backdrop-filter: blur(6px);
+  z-index: 100000; /* MUY por encima del header */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.video-popup-box {
+  position: relative;
+  width: 90%;
+  max-width: 900px;
+  background: #000;
+  border-radius: 20px;
+  padding: 0;
+  box-shadow: 0 30px 80px rgba(16, 185, 129, 0.45);
+}
+
+/* CONTENEDOR RESPONSIVE */
+.video-wrapper {
+  position: relative;
+  width: 100%;
+  height: 0;
+  padding-bottom: 56.25%; /* 16:9 */
+}
+
+.video-wrapper iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 20px;
+}
+
+/* BOTÓN CERRAR */
+.close-video {
+  position: absolute;
+  top: -18px;
+  right: -18px;
+  background: #10b981;
+  color: #0f172a;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  font-size: 26px;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100001;
+}
+
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <div class="logo-container">
+                    <div class="logo-icon">
+                        <div class="circular-flow-container">
+                            <div class="research-core"></div>
+                            <div class="flow-ring flow-ring-1"></div>
+                            <div class="flow-ring flow-ring-2"></div>
+                            <div class="flow-ring flow-ring-3"></div>
+                            <div class="flow-particle particle-1"></div>
+                            <div class="flow-particle particle-2"></div>
+                            <div class="flow-particle particle-3"></div>
+                            <div class="flow-particle particle-4"></div>
+                            <div class="data-stream stream-1"></div>
+                            <div class="data-stream stream-2"></div>
+                            <div class="data-stream stream-3"></div>
+                            <div class="data-stream stream-4"></div>
+                        </div>
+                    </div>
+                    <div class="logo-text">
+                        <div class="logo-main">TesisLab</div>
+                        <div class="logo-sub">MD Data Research</div>
+                    </div>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="#features">Metodología</a></li>
+                    <li><a href="#services">Servicios</a></li>
+                    <li><a href="#process">Proceso</a></li>
+                    <li><a href="#expert">Experto</a></li>
+                    <li><a href="#testimonial">Testimonios</a></li>
+                    <a href="#" class="open-contact-form">Contacto</a>
+
+                </ul>
+            </nav>
+        </div>
+    </header>
+ 
+  <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Investigación<br>Médica de<br>Excelencia</h1>
+                <p class="hero-subtitle">Transformamos residentes en investigadores de clase mundial a través de metodología científica rigurosa y mentoría especializada.</p>
+               <a href="#"
+   class="hero-cta"
+   data-open-video="true">
+   Comenzar Investigación
+</a>
+
+
+
+            </div>
+        </div>
+    </section>
+
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <span class="stat-number">100%</span>
+                    <span class="stat-label">Tesis Aprobadas</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">100+</span>
+                    <span class="stat-label">Residentes Formados</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">15+</span>
+                    <span class="stat-label">Especialidades</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">60+</span>
+                    <span class="stat-label">Publicaciones</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">¿Por Qué Elegir TesisLab MD?</h2>
+                <p class="section-subtitle">Nuestra metodología única combina rigor científico con enseñanza personalizada</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <h3 class="feature-title">Mentoría Especializada</h3>
+                    <p class="feature-description">Acompañamiento directo con especialista reconocido internacionalmente, experto en investigación clínica y metodología científica.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🧠</div>
+                    <h3 class="feature-title">Pensamiento Crítico</h3>
+                    <p class="feature-description">Desarrollamos tu capacidad de razonamiento hipotético-deductivo para que comprendas profundamente el método científico.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3 class="feature-title">Análisis Avanzado</h3>
+                    <p class="feature-description">Domina las herramientas estadísticas y de análisis de datos específicas para investigación médica de alto impacto.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🤖</div>
+                    <h3 class="feature-title">IA Generativa Médica</h3>
+                    <p class="feature-description">Aprende el uso ético y técnico de inteligencia artificial generativa en medicina. Domina prompt engineering avanzado para investigación y desarrollo médico de vanguardia.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Nueva sección de servicios -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Los servicios que te pueden ayudar</h2>
+                <p class="section-subtitle">Soluciones especializadas para cada etapa de tu investigación</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🔬</div>
+                    <h3 class="feature-title">Análisis de Datos Especializado</h3>
+                    <p class="feature-description">¿Tienes datos listos pero no sabes cómo analizarlos? Transformamos tus resultados en capítulos de impacto aplicando el análisis estadístico correcto y redactando con rigor académico para acelerar tu tesis.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📚</div>
+                    <h3 class="feature-title">Publicación Científica</h3>
+                    <p class="feature-description">¿Tu tesis está terminada y quieres publicar? Te guiamos para convertirla en publicación indexada o ponencia. Seleccionamos la revista ideal, adaptamos el formato y potenciamos tu visibilidad académica.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📋</div>
+                    <h3 class="feature-title">Tesis Completa Guiada</h3>
+                    <p class="feature-description">¿Necesitas desarrollar tu tesis desde cero? Te acompañamos en todo el proceso: desde la conceptualización hasta la defensa final. Metodología probada, mentoría personalizada y resultados garantizados para tu éxito académico.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="process" id="process">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Programa de Formación</h2>
+                <p class="section-subtitle">Un camino estructurado hacia la excelencia investigativa</p>
+            </div>
+
+            <!-- Interactive Controls -->
+            <div class="process-controls">
+                <button class="process-btn" data-target="all">
+                    <span class="process-icon">⚡</span>
+                    <span>Programa Completo</span>
+                </button>
+                <button class="process-btn active" data-target="1">
+                    <span class="process-icon">🔬</span>
+                    <span>Fundamentos</span>
+                </button>
+                <button class="process-btn" data-target="2">
+                    <span class="process-icon">📋</span>
+                    <span>Protocolo</span>
+                </button>
+                <button class="process-btn" data-target="3">
+                    <span class="process-icon">📊</span>
+                    <span>Metodología</span>
+                </button>
+                <button class="process-btn" data-target="4">
+                    <span class="process-icon">✍️</span>
+                    <span>Redacción</span>
+                </button>
+            </div>
+
+            <div class="process-timeline">
+                <!-- Flow animations - ALTURAS CORREGIDAS -->
+                <div class="timeline-flow" style="top: 80px; height: 210px;" data-flow="1"></div>
+                <div class="timeline-flow" style="top: 230px; height: 332px;" data-flow="2"></div>
+                <div class="timeline-flow" style="top: 380px; height: 332px;" data-flow="3"></div>
+
+                <div class="timeline-item active" data-step="1">
+                    <div class="timeline-content">
+                        <h3>Fundamentos de Investigación Médica</h3>
+                        <p>Metodología de investigación aplicada a ciencias de la salud, tipos de estudios clínicos, ética en investigación y marco teórico sólido.</p>
+                    </div>
+                    <div class="timeline-number">1</div>
+                </div>
+                
+                <div class="timeline-item" data-step="2">
+                    <div class="timeline-content">
+                        <h3>Protocolo de Investigación</h3>
+                        <p>Formulación de preguntas PICO, diseño de objetivos específicos y generales, justificación científica con relevancia clínica demostrable.</p>
+                    </div>
+                    <div class="timeline-number">2</div>
+                </div>
+                
+                <div class="timeline-item" data-step="3">
+                    <div class="timeline-content">
+                        <h3>Metodología y Análisis</h3>
+                        <p>Selección apropiada de población y muestra, definición de variables, diseño de instrumentos de medición y análisis estadístico.</p>
+                    </div>
+                    <div class="timeline-number">3</div>
+                </div>
+                
+                <div class="timeline-item" data-step="4">
+                    <div class="timeline-content">
+                        <h3>Redacción Científica</h3>
+                        <p>Estructura de tesis según normas internacionales, redacción clara de resultados, discusión crítica y conclusiones sólidas.</p>
+                    </div>
+                    <div class="timeline-number">4</div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="expert-credentials" id="expert">
+        <div class="container">
+            <div class="expert-container">
+                <div class="expert-image">
+                    <img src="https://i.ibb.co/WwprBDd/dr-edgard-jpeg.jpg" alt="dr-edgard-jpeg" border="0">
+                    <div class="doctor-name">Dr. Edgard Lozada-Hernández</div>
+                </div>
+                <div class="expert-content">
+                    <h2>Liderazgo en Investigación Médica</h2>
+                    <p class="expert-intro">Experto en la intersección entre cirugía y ciencia de datos, con reconocimiento internacional y trayectoria sólida en investigación y formación de especialistas.</p>
+                    
+                    <div class="credentials-grid">
+                        <div class="credential-item">
+                            <div class="credential-title">🏆 Reconocimiento Internacional</div>
+                            <div class="credential-description">Ganador del prestigioso Gimbernat Award 2023 y 2025 de la American Hernia Society por la mejor publicación internacional.</div>
+                        </div>
+                        <div class="credential-item">
+                            <div class="credential-title">🔬 Investigador Nacional Nivel I</div>
+                            <div class="credential-description">Sistema Nacional de Investigadores (SNI) de México, distinción que avala calidad y productividad científica.</div>
+                        </div>
+                        <div class="credential-item">
+                            <div class="credential-title">🎓 Academia Mexicana de Cirugía</div>
+                            <div class="credential-description">Miembro de Número de la máxima institución que agrupa a los cirujanos más destacados del país.</div>
+                        </div>
+                        <div class="credential-item">
+                            <div class="credential-title">📊 Especialista en Métodos Estadísticos</div>
+                            <div class="credential-description">Doctor en Ciencia de Datos, aplicando herramientas de vanguardia para análisis e innovación en investigación clínica.</div>
+                        </div>
+                    </div>
+
+                    <div class="highlight-stats">
+                        <div class="highlight-stat">
+                            <span class="highlight-number">60+</span>
+                            <span class="highlight-label">Artículos Publicados</span>
+                        </div>
+                        <div class="highlight-stat">
+                            <span class="highlight-number">H-16</span>
+                            <span class="highlight-label">Índice de Impacto</span>
+                        </div>
+                        <div class="highlight-stat">
+                            <span class="highlight-number">10+</span>
+                            <span class="highlight-label">Años Asesorando</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="publications">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Publicaciones Científicas Destacadas</h2>
+                <p class="section-subtitle">Investigación de alto impacto en revistas indexadas internacionalmente</p>
+            </div>
+            <div class="publications-grid">
+                <div class="publication-item">
+                    <div class="publication-title">Aggressive or Moderate Fluid Resuscitation in Acute Pancreatitis</div>
+                    <a href="https://pubmed.ncbi.nlm.nih.gov/36103415/" target="_blank" class="publication-link">Ver en PubMed</a>
+                </div>
+                <div class="publication-item">
+                    <div class="publication-title">Abdominal wound dehiscence and incisional hernia prevention in midline laparotomy: a systematic review and network meta-analysis</div>
+                    <a href="https://pubmed.ncbi.nlm.nih.gov/37418033/" target="_blank" class="publication-link">Ver en PubMed</a>
+                </div>
+                <div class="publication-item">
+                    <div class="publication-title">Prevention of incisional hernia with a reinforced tension line (RTL) versus primary suture only in midline laparotomies: 3-year follow-up in a randomized clinical trial</div>
+                    <a href="https://pubmed.ncbi.nlm.nih.gov/33398464/" target="_blank" class="publication-link">Ver en PubMed</a>
+                </div>
+            </div>
+            <div style="text-align: center;">
+                <a href="https://scholar.google.com/citations?user=lsZW6IIAAAAJ&hl=es" target="_blank" class="google-scholar-link">
+                    📚 Ver Todas las Publicaciones en Google Scholar
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonial" id="testimonial">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title" style="color: white;">Lo Que Dicen Nuestros Estudiantes</h2>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"Recomiendo ampliamente este curso. Está muy bien estructurado y respaldado, con un contenido claro y conciso que resulta fácil de comprender incluso para quienes no estamos tan familiarizados con el tema. Las actividades facilitan aplicar lo aprendido a la práctica individual, y los tutores te acompañan y guían durante todo el proceso."</p>
+                    <p class="testimonial-author">Dra. Viviana Paz<br><span class="testimonial-role">Fellow Endourología</span></p>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"El doctor Lozada tiene gran experiencia en la asesoría para tesis, es un gran apoyo no solo para futuros cirujanos sino también para otros especialistas, amplio conocimiento en investigación y análisis estadístico, te orienta en tus objetivos, te explica el proceso y aclara los resultados, muy recomendado."</p>
+                    <p class="testimonial-author">Dra. Tatiana Prado Salcedo<br><span class="testimonial-role">Residente de Cirugía General</span></p>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"Es un excelente tutor metodológico, con conocimiento en estadística, investigación y en todas las áreas médicas clínica y quirúrgicas. Además de ser muy amable es paciente en las dudas que existen en torno al proyecto y muy comprometido con los resultados. El tiempo de entrega y término del protocolo siempre es optimizado y es muy enriquecedor para la publicación de los datos en revistas científicas."</p>
+                    <p class="testimonial-author">Dra. Estrella Salazar<br><span class="testimonial-role">Médico Especialista en Imagen</span></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="final-cta" id="contact">
+        <div class="container">
+            <div class="cta-content">
+                <h2>¿Listo para Transformar tu Carrera?</h2>
+                <p>Únete a más de 100 residentes que han elevado su nivel investigativo con nuestra metodología</p>
+                <div class="cta-buttons">
+                  <a href="#" class="hero-cta open-contact-form">Consulta gratuita</a>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer con redes sociales -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="logo-container">
+                        <div class="logo-icon">
+                            <div class="circular-flow-container">
+                                <div class="research-core"></div>
+                                <div class="flow-ring flow-ring-1"></div>
+                                <div class="flow-ring flow-ring-2"></div>
+                                <div class="flow-ring flow-ring-3"></div>
+                                <div class="flow-particle particle-1"></div>
+                                <div class="flow-particle particle-2"></div>
+                                <div class="flow-particle particle-3"></div>
+                                <div class="flow-particle particle-4"></div>
+                                <div class="data-stream stream-1"></div>
+                                <div class="data-stream stream-2"></div>
+                                <div class="data-stream stream-3"></div>
+                                <div class="data-stream stream-4"></div>
+                            </div>
+                        </div>
+                        <div class="logo-text">
+                            <div class="logo-main">TesisLab</div>
+                            <div class="logo-sub">MD Data Research</div>
+                        </div>
+                    </div>
+                    <p class="footer-description">Transformando residentes en investigadores de clase mundial a través de metodología científica rigurosa.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4 class="footer-title">Síguenos</h4>
+                    <div class="social-links">
+                        <a href="https://instagram.com/edgard_lozada" target="_blank" class="social-link">
+                            <span class="social-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                                </svg>
+                            </span>
+                            <span>@edgard_lozada</span>
+                        </a>
+                        <a href="https://tiktok.com/@edgardlozada05" target="_blank" class="social-link">
+                            <span class="social-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+                                </svg>
+                            </span>
+                            <span>edgardlozada05</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 TesisLab MD. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple scroll animation
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('.header');
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(255, 255, 255, 0.98)';
+                header.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.1)';
+            } else {
+                header.style.background = 'rgba(255, 255, 255, 0.95)';
+                header.style.boxShadow = 'none';
+            }
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Interactive Timeline Process (Automated) - VERSIÓN MEJORADA PARA LEARNWORLDS
+        (function() {
+            'use strict';
+            
+            let timelineInstance = null;
+            let initAttempts = 0;
+            const MAX_ATTEMPTS = 10;
+            
+            class AutomatedTimeline {
+                constructor() {
+                    console.log('🔄 Inicializando Timeline...');
+                    
+                    this.timelineItems = document.querySelectorAll('.timeline-item');
+                    this.processButtons = document.querySelectorAll('.process-btn');
+                    this.timelineFlows = document.querySelectorAll('.timeline-flow');
+                    
+                    if (this.timelineItems.length === 0) {
+                        console.warn('⚠️ No se encontraron elementos del timeline');
+                        return;
+                    }
+                    
+                    console.log(`✅ Encontrados ${this.timelineItems.length} items del timeline`);
+                    
+                    this.currentStep = '1';
+                    this.autoInterval = null;
+                    this.steps = ['1', '2', '3', '4', 'all'];
+                    this.currentIndex = 0;
+                    
+                    this.init();
+                }
+
+                init() {
+                    console.log('🎯 Configurando event listeners...');
+                    
+                    // Event listeners para botones de proceso
+                    this.processButtons.forEach((btn, index) => {
+                        btn.addEventListener('click', (e) => {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            console.log(`🖱️ Click en botón: ${btn.dataset.target}`);
+                            this.stopAutoMode();
+                            this.handleStepChange(btn.dataset.target);
+                            setTimeout(() => this.startAutoMode(), 10000);
+                        });
+                        console.log(`✅ Listener agregado al botón ${index + 1}`);
+                    });
+
+                    // Event listeners para items del timeline
+                    this.timelineItems.forEach((item, index) => {
+                        // Hacer el item clickeable
+                        item.style.cursor = 'pointer';
+                        
+                        item.addEventListener('click', (e) => {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            const step = item.dataset.step;
+                            console.log(`🖱️ Click en card: ${step}`);
+                            this.stopAutoMode();
+                            this.handleStepChange(step);
+                            setTimeout(() => this.startAutoMode(), 10000);
+                        });
+                        console.log(`✅ Listener agregado al item ${index + 1}`);
+                    });
+
+                    // Iniciar modo automático
+                    this.startAutoMode();
+                    console.log('✅ Timeline inicializado correctamente');
+                }
+
+                startAutoMode() {
+                    this.stopAutoMode();
+                    console.log('▶️ Iniciando modo automático');
+                    this.autoInterval = setInterval(() => {
+                        this.nextStep();
+                    }, 7000);
+                }
+
+                stopAutoMode() {
+                    if (this.autoInterval) {
+                        clearInterval(this.autoInterval);
+                        this.autoInterval = null;
+                        console.log('⏸️ Modo automático detenido');
+                    }
+                }
+
+                nextStep() {
+                    this.currentIndex = (this.currentIndex + 1) % this.steps.length;
+                    const nextStep = this.steps[this.currentIndex];
+                    console.log(`➡️ Siguiente paso: ${nextStep}`);
+                    this.handleStepChange(nextStep);
+                }
+
+                handleStepChange(step) {
+                    if (this.currentStep === step) {
+                        console.log(`⏭️ Ya estamos en el paso ${step}`);
+                        return;
+                    }
+
+                    console.log(`🔄 Cambiando de paso ${this.currentStep} a ${step}`);
+                    this.currentStep = step;
+                    this.currentIndex = this.steps.indexOf(step);
+                    
+                    // Actualizar botones
+                    this.processButtons.forEach(btn => {
+                        if (btn.dataset.target === step) {
+                            btn.classList.add('active');
+                        } else {
+                            btn.classList.remove('active');
+                        }
+                    });
+
+                    // Actualizar timeline
+                    this.updateTimelineDisplay(step);
+                }
+
+                updateTimelineDisplay(step) {
+                    console.log(`🎨 Actualizando display para paso: ${step}`);
+                    
+                    // Remover todas las clases activas
+                    this.timelineItems.forEach(item => {
+                        item.classList.remove('active');
+                    });
+                    this.timelineFlows.forEach(flow => {
+                        flow.classList.remove('active');
+                    });
+
+                    if (step === 'all') {
+                        // Activar todos
+                        this.timelineItems.forEach(item => {
+                            item.classList.add('active');
+                        });
+                        this.timelineFlows.forEach(flow => {
+                            flow.classList.add('active');
+                        });
+                    } else {
+                        // Activar solo el seleccionado
+                        const targetItem = document.querySelector(`[data-step="${step}"]`);
+                        if (targetItem) {
+                            targetItem.classList.add('active');
+                            console.log(`✅ Item ${step} activado`);
+                        }
+                        
+                        // Activar flows hasta el paso actual
+                        const stepNumber = parseInt(step);
+                        for (let i = 1; i < stepNumber; i++) {
+                            const flow = document.querySelector(`[data-flow="${i}"]`);
+                            if (flow) {
+                                flow.classList.add('active');
+                            }
+                        }
+                    }
+                }
+            }
+
+            // Función para intentar inicializar
+            function tryInitialize() {
+                initAttempts++;
+                console.log(`🔄 Intento de inicialización #${initAttempts}`);
+                
+                const timelineItems = document.querySelectorAll('.timeline-item');
+                
+                if (timelineItems.length > 0) {
+                    console.log('✅ Elementos encontrados, inicializando...');
+                    if (timelineInstance) {
+                        timelineInstance.stopAutoMode();
+                    }
+                    timelineInstance = new AutomatedTimeline();
+                    return true;
+                } else {
+                    console.warn(`⚠️ Elementos no encontrados (intento ${initAttempts}/${MAX_ATTEMPTS})`);
+                    if (initAttempts < MAX_ATTEMPTS) {
+                        setTimeout(tryInitialize, 500);
+                    } else {
+                        console.error('❌ No se pudo inicializar el timeline después de múltiples intentos');
+                    }
+                    return false;
+                }
+            }
+
+            // Inicializar cuando el DOM esté listo
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', tryInitialize);
+            } else {
+                tryInitialize();
+            }
+            
+            // También intentar después de 1 segundo (por si LearnWorlds carga dinámicamente)
+            setTimeout(tryInitialize, 1000);
+            
+            // Y después de 3 segundos como último recurso
+            setTimeout(tryInitialize, 3000);
+        })();
+    </script>
+  <!-- POPUP FORMULARIO FORMSPREE -->
+<div id="contact-form-popup" class="popup-overlay" style="display:none;">
+  <div class="popup-box form-box">
+    <span class="close-popup">&times;</span>
+
+    <h2 style="margin-bottom:1rem;">Contacto / Consulta gratuita</h2>
+    <p style="margin-bottom:1.5rem;color:#666;">
+      Déjanos tus datos y te contactamos a la brevedad.
+    </p>
+
+    <form action="https://formspree.io/f/mldzgpeg" method="POST" class="contact-form">
+
+      <input type="text" name="nombre" placeholder="Nombre completo" required>
+
+      <input type="email" name="email" placeholder="Correo electrónico" required>
+
+      <textarea name="mensaje" rows="4" placeholder="Cuéntanos tu consulta" required></textarea>
+
+      <button type="submit" class="submit-btn">
+        Enviar consulta
+      </button>
+
+    </form>
+  </div>
+</div>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const popup = document.getElementById("contact-form-popup");
+    const openBtns = document.querySelectorAll(".open-contact-form");
+    const closeBtn = popup.querySelector(".close-popup");
+
+    function openPopup() {
+        popup.style.display = "flex";
+    }
+
+    function closePopup() {
+        popup.style.display = "none";
+    }
+
+    openBtns.forEach(btn => {
+        btn.addEventListener("click", e => {
+            e.preventDefault();
+            openPopup();
+        });
+    });
+
+    closeBtn.addEventListener("click", closePopup);
+
+    popup.addEventListener("click", e => {
+        if (e.target === popup) closePopup();
+    });
+});
+</script>
+<div id="videoPopup" class="video-popup">
+  <div class="video-popup-content">
+    <button class="close-video" onclick="closeVideo()">×</button>
+    <iframe
+      id="vimeoIframe"
+      width="800"
+      height="450"
+      frameborder="0"
+      allow="autoplay; fullscreen"
+      allowfullscreen>
+    </iframe>
+  </div>
+</div>
+
+<!-- VIDEO POPUP -->
+<div id="videoPopup" class="video-popup">
+  <div class="video-popup-content">
+    <button class="close-video" onclick="closeVideo()">✕</button>
+
+    <iframe
+      id="vimeoIframe"
+      width="800"
+      height="450"
+      frameborder="0"
+      allow="autoplay; fullscreen"
+      allowfullscreen>
+    </iframe>
+  </div>
+</div>
+
+<script>
+  const popup = document.getElementById('videoPopup');
+  const iframe = document.getElementById('vimeoIframe');
+
+  const VIMEO_URL = "https://player.vimeo.com/video/1146820517?autoplay=1";
+
+  function openVideo() {
+    popup.style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+    iframe.src = VIMEO_URL;
+  }
+
+  function closeVideo() {
+    popup.style.display = 'none';
+    document.body.style.overflow = '';
+    iframe.src = ""; // corta audio y video
+  }
+
+  // Botón "Comenzar Investigación"
+ document.addEventListener('click', function (e) {
+  const btn = e.target.closest('[data-open-video="true"]');
+  if (!btn) return;
+
+  e.preventDefault();
+  openVideo();
+});
+
+
+
+  // Auto popup solo una vez por sesión
+  if (!sessionStorage.getItem('videoShown')) {
+    sessionStorage.setItem('videoShown', 'true');
+    setTimeout(openVideo, 7000);
+  }
+</script>
+
+</body>
+</html>
